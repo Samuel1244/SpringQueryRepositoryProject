@@ -1,0 +1,140 @@
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<title>DB</title>
+<style>
+table {
+	border-collapse: collapse;
+	border: 2px solid black;
+	margin: 0 auto;
+}
+th {
+	border: 1px solid black;
+	padding: 8px;
+	background-color: #2858DE;
+}
+td {
+	border: 1px solid black;
+	padding: 8px;
+	background-color: #2AC0D1;
+}
+tr:hover td {
+	background-color: gray;
+}
+p {
+	text-align:center;
+}
+</style>
+</head>
+<body>
+<p>Hello world with Thymeleaf.</p>
+<p>Spring Repository for Database with Query and Native Query annotations</p>
+<p>List of Bank Accounts</p>
+<table>
+	<thead>
+		<tr>
+			<th>Member Number</th><th>Username</th>
+			<th>First Name</th><th>Last Name</th>
+			<th>Age</th><th>Email</th>
+			<th>Address</th><th>Job</th><th>Salary</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="elem:${bankAccountList}">
+			<td th:text="${elem.memberNumber}">
+				Fill member number.
+			</td>
+			<td th:text="${elem.username}">
+				Fill username.
+			</td>
+			<td th:text="${elem.firstName}">
+				Fill first name.
+			</td>
+			<td th:text="${elem.lastName}">
+				Fill last name.
+			</td>
+			<td th:text="${elem.age}">
+				Fill age.
+			</td>
+			<td th:text="${elem.email}">
+				Fill email address.
+			</td>
+			<td th:text="${elem.address}">
+				Fill address.
+			</td>
+			<td th:text="${elem.job}">
+				Fill job.
+			</td>
+			<td th:text="${elem.salary}">
+				Fill salary.
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p>Bank Account Information from member number</p>
+<table>
+	<thead>
+		<tr>
+			<th>Member Number</th><th>Username</th>
+			<th>First Name</th><th>Last Name</th>
+			<th>Age</th><th>Email</th>
+			<th>Address</th><th>Job</th><th>Salary</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td th:text="${bankAccount.memberNumber}">
+				Fill Id.
+			</td>
+			<td th:text="${bankAccount.username}">
+				Fill username.
+			</td>
+			<td th:text="${bankAccount.firstName}">
+				Fill first name.
+			</td>
+			<td th:text="${bankAccount.lastName}">
+				Fill last name.
+			</td>
+			<td th:text="${bankAccount.age}">
+				Fill age.
+			</td>
+			<td th:text="${bankAccount.email}">
+				Fill email address.
+			</td>
+			<td th:text="${bankAccount.address}">
+				Fill address.
+			</td>
+			<td th:text="${bankAccount.job}">
+				Fill job.
+			</td>
+			<td th:text="${bankAccount.salary}">
+				Fill salary.
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p>List of usernames</p>
+<table>
+	<thead>
+		<tr>
+			<th>Username</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="elem:${usernameList}">
+			<td th:text="${elem}">
+				Fill username.
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p>Get username from member number: <strong th:text="${username}">Fill username</strong></p>
+<p>Get first name from member number: <strong th:text="${firstName}">Fill first name</strong></p>
+<p>Get last name from member number: <strong th:text="${lastName}">Fill last name</strong><br/></p>
+<p>Get full name from member number: <strong th:text="${fullName}">Fill full name</strong><br/></p>
+<p>Get address from member number: <strong th:text="${address}">Fill address</strong><br/></p>
+<p>Get street from member number: <strong th:text="${street}">Fill street</strong><br/></p>
+<p>Get city from member number: <strong th:text="${city}">Fill city</strong><br/><p>
+<p>Get state from member number: <strong th:text="${state}">Fill state</strong><br/><p>
+<p>Get zip code from member number: <strong th:text="${zipCode}">Fill zip code</strong><br/><p>
+</body>
+</html>
