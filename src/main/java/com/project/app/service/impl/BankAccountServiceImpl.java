@@ -69,22 +69,22 @@ public class BankAccountServiceImpl implements BankAccountService {
 
 	@Override
 	public String getStreet(int id) {
-		return splitAddress(id)[0];
+		return splitAddress(id)[0].trim();
 	}
 	
 	@Override
 	public String getCity(int id) {
-		return splitAddress(id)[1];
+		return splitAddress(id)[1].trim();
 	}
 	
 	@Override
 	public String getState(int id) {
-		return splitAddress(id)[2];
+		return splitAddress(id)[2].trim();
 	}
 	
 	@Override
 	public String getZipCode(int id) {
-		return splitAddress(id)[3];
+		return splitAddress(id)[3].trim();
 	}
 	
 	private String[] splitAddress(int id) {
